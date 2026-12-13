@@ -3,12 +3,12 @@
 import { Container, Section } from "@/components/ui/section";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 export function OurStory() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.ourStory;
   const team = t.team;
 

@@ -3,11 +3,11 @@
 import { Container, Section } from "@/components/ui/section";
 import { Check } from "lucide-react";
 import { motion } from "framer-motion";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 export function Audience() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.audience;
   const requirements = t.requirements;
 

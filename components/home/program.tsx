@@ -3,12 +3,12 @@
 import { Container, Section } from "@/components/ui/section";
 import { motion } from "framer-motion";
 import { ClipboardList, UsersRound, MessageSquare, CalendarDays, GraduationCap } from "lucide-react";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { SevenMeetings } from "@/components/home/seven-meetings";
 
 export function Program() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.program;
 
   const steps = [

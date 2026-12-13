@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams, isRtl } from "@/lib/i18n";
+import { content, isRtl } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { FORM_URL } from "@/lib/seo";
 
 export function Contact() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const rtl = isRtl(lang);
   const t = content[lang].home.contact;
 

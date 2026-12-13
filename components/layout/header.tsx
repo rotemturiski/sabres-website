@@ -3,11 +3,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Container } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { FORM_URL } from "@/lib/seo";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,10 +17,8 @@ export function Header() {
   const DONATE_URL =
     "https://pay.sumit.co.il/2vcnc6/41lc8v/c/payment/?cartid=7e0fa9f6-2de2-43d9-8952-01ecd4030dd7";
 
-  const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const lang = getLangFromSearchParams(searchParams);
+  const lang = useLang();
   const t = content[lang].header;
   const toggleFlagSrc = lang === "he" ? "/flags/us.svg" : "/flags/il.svg";
 
@@ -36,17 +35,13 @@ export function Header() {
 
   const navLinks = t.navLinks;
 
+  // The two languages are two paths now, so switching is a path swap. The
+  // hash is carried over so the toggle keeps you on the section you were
+  // reading instead of throwing you back to the top.
+  const homeHref = lang === "he" ? "/he" : "/";
   const toggleLanguage = () => {
-    const next = new URLSearchParams(searchParams.toString());
-    if (lang === "he") {
-      next.delete("lng");
-    } else {
-      next.set("lng", "he");
-    }
-
     const hash = typeof window !== "undefined" ? window.location.hash : "";
-    const qs = next.toString();
-    router.push(`${pathname}${qs ? `?${qs}` : ""}${hash}`);
+    router.push(`${lang === "he" ? "/" : "/he"}${hash}`);
   };
 
   return (
@@ -61,7 +56,7 @@ export function Header() {
     >
       <Container className="flex items-center justify-between">
         <div className="flex items-center gap-4 z-50">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href={homeHref} className="flex items-center gap-2">
             <Image
               src="/sabres.png"
               alt="Sabres"

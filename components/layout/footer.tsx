@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/section";
 import { Mail, Instagram, Heart } from "lucide-react";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { FORM_URL } from "@/lib/seo";
 
 export function Footer() {
   const DONATE_URL =
     "https://pay.sumit.co.il/2vcnc6/41lc8v/c/payment/?cartid=7e0fa9f6-2de2-43d9-8952-01ecd4030dd7";
 
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].footer;
 
   return (

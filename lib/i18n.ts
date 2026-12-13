@@ -2,12 +2,14 @@ import { COHORT_DATES } from "./seo";
 
 export type Language = "en" | "he";
 
-// Accepts either Next.js ReadonlyURLSearchParams or URLSearchParams-like objects.
-export function getLangFromSearchParams(
-  searchParams: { get(name: string): string | null } | null | undefined
+// Hebrew lives at /he, English at /. The language is read from the path and
+// not from a query param, so the two are two distinct URLs that a crawler can
+// index apart - see docs and app/he/page.tsx.
+export function getLangFromPathname(
+  pathname: string | null | undefined
 ): Language {
-  const lng = searchParams?.get("lng");
-  return lng === "he" ? "he" : "en";
+  if (!pathname) return "en";
+  return pathname === "/he" || pathname.startsWith("/he/") ? "he" : "en";
 }
 
 export function isRtl(lang: Language) {

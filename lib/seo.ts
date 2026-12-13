@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Language } from "./i18n";
 
 export const SITE_URL = "https://www.sabres.community";
@@ -18,6 +19,8 @@ export const COHORT_DATES: Record<Language, { start: string; window: string }> =
   en: { start: "April 2027", window: "April through July 2027" },
   he: { start: "אפריל 2027", window: "מאפריל עד יולי 2027" },
 };
+
+export const HE_URL = `${SITE_URL}/he`;
 
 export const PARENT_ORG_NAME = "Yahav - Mechanchim LeTzionut";
 
@@ -47,3 +50,55 @@ export const seoContent: Record<
     ogLocale: "he_IL",
   },
 };
+
+/**
+ * The per-language metadata for the home page.
+ *
+ * Each language is its own route - / and /he - so each one declares its own
+ * canonical and the full hreflang set, itself included. x-default points at
+ * English, which is what a search engine serves when it has no better match
+ * for the reader's own language.
+ */
+export function metadataFor(lang: Language): Metadata {
+  const seo = seoContent[lang];
+  const canonical = lang === "he" ? HE_URL : SITE_URL;
+
+  return {
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    alternates: {
+      canonical,
+      languages: {
+        en: SITE_URL,
+        he: HE_URL,
+        "x-default": SITE_URL,
+      },
+    },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: canonical,
+      siteName: ORGANIZATION_NAME,
+      locale: seo.ogLocale,
+      type: "website",
+      // Image comes from app/opengraph-image.tsx, which both routes inherit.
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+    },
+  };
+}

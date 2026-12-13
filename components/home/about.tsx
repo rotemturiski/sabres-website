@@ -4,11 +4,11 @@ import { Container, Section } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Heart, Users, MapPin } from "lucide-react";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 export function About() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.about;
   const features = [
     { icon: Users, ...t.features[0] },

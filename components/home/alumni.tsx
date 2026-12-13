@@ -6,12 +6,12 @@ import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import Image from "next/image";
 import clsx from "clsx";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { FORM_URL } from "@/lib/seo";
 
 export function Alumni() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.alumni;
 
   return (

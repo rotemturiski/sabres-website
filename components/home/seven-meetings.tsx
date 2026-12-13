@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 // The tilt lives on an outer wrapper, not on the motion element. Giving
 // framer-motion both `rotate` and `y` makes its server and client transform
@@ -23,7 +23,7 @@ const TILTS = [
 ];
 
 export function SevenMeetings() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.program.meetings;
 
   return (

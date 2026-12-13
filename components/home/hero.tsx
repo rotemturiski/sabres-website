@@ -5,12 +5,12 @@ import { Container } from "@/components/ui/section";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { content, getLangFromSearchParams, isRtl } from "@/lib/i18n";
+import { content, isRtl } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { FORM_URL } from "@/lib/seo";
 
 export function Hero() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.hero;
   const rtl = isRtl(lang);
 

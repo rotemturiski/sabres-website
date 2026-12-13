@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { content, getLangFromSearchParams } from "@/lib/i18n";
+import { content } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 export function FAQ() {
-  const lang = getLangFromSearchParams(useSearchParams());
+  const lang = useLang();
   const t = content[lang].home.faq;
   const faqs = t.faqs;
 

@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { getLangFromSearchParams, isRtl } from "@/lib/i18n";
+import { isRtl } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
+// The root layout renders once and does not re-run on a soft navigation
+// between / and /he, so <html lang> and <html dir> would stay on whichever
+// language the page was first served as. This re-syncs them on every change.
 export function HtmlLangDir() {
-  const searchParams = useSearchParams();
-  const lang = getLangFromSearchParams(searchParams);
+  const lang = useLang();
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -15,4 +17,3 @@ export function HtmlLangDir() {
 
   return null;
 }
-

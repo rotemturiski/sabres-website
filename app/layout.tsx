@@ -33,9 +33,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Set by middleware from the ?lng= query param, so the served HTML carries the
-  // right language for crawlers. HtmlLangDir keeps it in sync after a soft
-  // navigation from the language toggle.
+  // Set by middleware from the path (/he is Hebrew), so the served HTML carries
+  // the right language for crawlers. A layout cannot read the pathname itself.
+  // HtmlLangDir keeps it in sync after a soft navigation between the two.
   const lang: Language = (await headers()).get("x-lang") === "he" ? "he" : "en";
 
   return (

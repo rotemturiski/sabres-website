@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, HE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // itself included - otherwise the Hebrew page is never declared as a page.
   const languages = {
     en: SITE_URL,
-    he: `${SITE_URL}/?lng=he`,
+    he: HE_URL,
   };
 
   return [
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     },
     {
-      url: `${SITE_URL}/?lng=he`,
+      url: HE_URL,
       lastModified,
       alternates: { languages },
     },
