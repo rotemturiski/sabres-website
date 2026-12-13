@@ -286,15 +286,15 @@ export const content: Record<
             image: "/staff/rotem.jpeg",
           },
           {
+            name: "Naomi Rubin",
+            title: "Founder & VP",
+            image: "/staff/neomi.jpg",
+          },
+          {
             name: "Shir Lever",
             title: "Founder & Partner",
             image: "/staff/shir.jpeg",
             imageObjectPositionClassName: "object-[center_20%]",
-          },
-          {
-            name: "Naomi Rubin",
-            title: "Founder & VP",
-            image: "/staff/neomi.jpg",
           },
           {
             name: "Naama Novak Zohar",
@@ -550,15 +550,15 @@ export const content: Record<
             image: "/staff/rotem.jpeg",
           },
           {
+            name: "נעמי רובין",
+            title: "מייסדת וסמנכ\"לית",
+            image: "/staff/neomi.jpg",
+          },
+          {
             name: "שיר לבער",
             title: "מייסדת ושותפה",
             image: "/staff/shir.jpeg",
             imageObjectPositionClassName: "object-[center_20%]",
-          },
-          {
-            name: "נעמי רובין",
-            title: "מייסדת וסמנכ\"לית",
-            image: "/staff/neomi.jpg",
           },
           {
             name: "נעמה נובק זהר",
