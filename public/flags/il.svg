@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800">
   <rect width="1100" height="800" fill="#ffffff"/>
-  <rect y="70" width="1100" height="110" fill="#0038b8"/>
-  <rect y="620" width="1100" height="110" fill="#0038b8"/>
-  <g fill="none" stroke="#0038b8" stroke-width="45" stroke-linejoin="round">
-    <polygon points="550,240 650,413 450,413"/>
-    <polygon points="550,560 450,387 650,387"/>
+  <rect y="75" width="1100" height="125" fill="#0038b8"/>
+  <rect y="600" width="1100" height="125" fill="#0038b8"/>
+  <!--
+    A hexagram is two equilateral triangles sharing one centre, not two
+    triangles stacked tip to tip. Both are built from centre (550,400)
+    with circumradius 150: apex at centre -/+ R, base corners at
+    (550 +/- R*sqrt(3)/2, centre +/- R/2).
+  -->
+  <g fill="none" stroke="#0038b8" stroke-width="27.5" stroke-linejoin="round">
+    <polygon points="550,250 679.9,475 420.1,475"/>
+    <polygon points="550,550 420.1,325 679.9,325"/>
   </g>
 </svg>
