@@ -294,7 +294,6 @@ export const content: Record<
             name: "Shir Lever",
             title: "Founder & Partner",
             image: "/staff/shir.jpeg",
-            imageObjectPositionClassName: "object-[center_20%]",
           },
           {
             name: "Naama Novak Zohar",
@@ -558,7 +557,6 @@ export const content: Record<
             name: "שיר לבער",
             title: "מייסדת ושותפה",
             image: "/staff/shir.jpeg",
-            imageObjectPositionClassName: "object-[center_20%]",
           },
           {
             name: "נעמה נובק זהר",
